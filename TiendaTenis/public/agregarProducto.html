@@ -1,0 +1,148 @@
+<html ng-app="producto">
+
+<head>
+	<title>Crazy shoes</title>
+	<link rel='stylesheet' type='text/css' href='css/styles.css'>
+	<meta charset="utf-8">
+	<link href="./css/bootstrap.min.css" rel="stylesheet">
+	<script src="./js/bootstrap.bundle.min.js"></script>
+
+	<script src="./vendor/jquery/jquery.js"></script>
+	<script src="./vendor/bootstrap/js/bootstrap.js"></script>
+	<link rel="stylesheet" type="text/css" href="./vendor/bootstrap/css/bootstrap.css">
+	<link rel="stylesheet" type="text/css" href="./css/custom-styles.css">
+	<script src="./vendor/angular/angular.js"></script>
+	<script src="./vendor/angular/angular-route.js"></script>
+	<script src="./agregarProducto.js"></script>
+
+</head>
+
+<body ng-controller="ControladorProducto">
+	<div id="contenedor">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="catalogo.html">Crazy Shoes</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" 
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="catalogo.html">Catálogo</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="agregarProducto.html">Editar Productos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="usuarios.html">Usuarios</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+	</div>
+
+	<div class="container">
+		<div class="row" id="contenido">
+			<div id="contenidoprincipal" class="col">
+				<br>
+				<h1 style="color: #fff !important;">Productos</h1>
+				<h4 style="color: #fff !important;">Ingresa los datos del nuevo producto</h4> <br>
+				<form method="get">
+					<div class="row">
+						<div class="col-4">
+							<label for="nombre" style="color: #fff !important;">Nombre: </label>
+							<input type="text" id="nombre" name="nombre" placeholder="Escribe el nombre del producto"
+								ng-model="vm.newProductoNombre" required/>
+							<span id="errorNombre" class="errorDatos"></span>
+						</div>
+						<div class="col-4">
+							<label for="precio" style="color: #fff !important;">Precio:</label>
+							<input type="text" id="precio" name="precio" placeholder="Escribe el precio del producto"
+								ng-model="vm.newProductoPrecio" required />
+							<span id="errorPrecio" class="errorDatos"></span>
+						</div>
+						<div class="col-4">
+							<label for="descripcion" style="color: #fff !important;">Descripción:</label>
+							<input type="text" id="descripcion" name="descripcion"
+								placeholder="Escribe la descripción del producto"
+								ng-model="vm.newProductoDescripcion"required/>
+							<span id="errorDescripcion" class="errorDatos"></span>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-4">
+							<label for="color" style="color: #fff !important;">Color:</label>
+							<input type="text" id="color" name="color" placeholder="Escribe el color del producto"
+							ng-model="vm.newProductoColor" required />
+							<span id="errorColor" class="errorDatos"></span>
+						</div>
+						<div class="col-4">
+							<label for="tallas" style="color: #fff !important;">Tallas(cm):</label>
+							<input type="text" id="talla" name="talla" placeholder="Escribe las tallas disponibles" 
+							ng-model = "vm.newProductoTalla" required/>
+							
+							<span id="errorTallas" class="errorDatos"></span>
+							
+						</div>
+					</div>
+					<input type="submit" id="Enviar" name="Enviar" value="Agregar"
+							ng-click="vm.addProducto()" />
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<div class="container mt-4">
+			<div class="row justify-content-center" id="product-container">
+				<div ng-repeat="producto in vm.list track by producto._id"
+					class="col-12 col-sm-6 col-md-4 mb-4 d-flex justify-content-center">
+					<div class="card h-100">
+						<button class="btn btn-danger" ng-click="vm.removeProducto(producto)">x</button>
+						<div class="card-body">
+							<h5 class="card-title">{{producto.nombre}}</h5>
+							<p class="card-text">
+								Precio: ${{producto.precio}} <br>
+								{{producto.descripcion}}<br>
+								Color:{{producto.color}}<br>
+								Tallas disponibles:{{producto.talla}}
+							</p>
+							<img src="images/{{producto.ruta}}" class="img-fluid" alt="Imagen del producto">
+						</div>
+						<button class="btn btn-primary" type="button" data-bs-toggle="collapse"
+							data-bs-target="#collapse{{producto._id}}" aria-expanded="false"
+							aria-controls="collapse{{producto._id}}">
+							Foto
+						</button>
+						<div class="collapse" id="collapse{{producto._id}}">
+							<form id="form" enctype="multipart/form-data" onsubmit="subirFoto(this)">
+								<input id="_id" type="hidden" value="{{producto._id}}" />
+								<div class="input-group">
+									<label for="file">Selecciona una imagen</label>
+									<input id="file" type="file" multiple />
+								</div>
+								<button class="submit-btn btn btn-success" type="submit">Subir</button>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+
+		<!-- Footer -->
+		<footer class="footer bg-primary text-white mt-5">
+			<div class="container text-center py-3">
+				© 2024 Crazy Shoes Store. Todos los derechos reservados.
+			</div>
+		</footer>
+
+
+	</div>
+</body>
+
+</html>

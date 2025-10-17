@@ -1,0 +1,241 @@
+/* Eliminar márgenes y relleno por defecto de todos los elementos */
+footer {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+/* Personaliza el color de fondo de la navbar */
+.navbar {
+    background-color: #343a40 !important;
+    /* Color de fondo personalizado */
+}
+
+/* Personaliza el color de los enlaces dentro de la navbar */
+.navbar-nav .nav-link {
+    color: #ffffff !important;
+    /* Color del texto de los enlaces */
+}
+
+/* Efecto hover para los enlaces */
+.navbar-nav .nav-link:hover {
+    color: #007bff !important;
+    /* Cambia el color del texto al pasar el mouse */
+    background-color: #e9ecef !important;
+    /* Fondo claro al pasar el mouse */
+    transition: color 0.3s, background-color 0.3s;
+    /* Suaviza el cambio */
+}
+
+/* Cambiar color cuando la navbar es activa */
+.navbar-nav .nav-link.active {
+    color: #ffc107 !important;
+    /* Color para el enlace activo */
+}
+
+/* Cambiar color del texto de la navbar-brand (MyWebsite) */
+.navbar-brand {
+    color: #ffffff !important;
+    /* Cambia el color del texto a blanco */
+}
+
+/* Agregar margen superior al contenedor para separar de la navbar */
+.container {
+    margin-top: 20px !important; 
+    /* Se agrega un margen superior para separar */
+}
+
+
+/* Aplicar color de fondo al contenedor del formulario */
+#contenidoprincipal {
+    background-color: #343a40 !important; /* Color similar al de la navbar */
+    padding: 20px !important; /* Espaciado interno */
+    border-radius: 10px !important; /* Bordes redondeados */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important; /* Sombra suave */
+}
+
+/* Estilo de los inputs de tipo texto */
+input[type="text"] {
+    width: 100% !important; /* Ocupa todo el ancho disponible */
+    padding: 10px !important; /* Espaciado dentro del campo */
+    border: 1px solid #ddd !important; /* Borde suave */
+    border-radius: 5px !important; /* Bordes redondeados */
+    background-color: #f8f9fa !important; /* Fondo claro */
+    font-size: 16px !important; /* Tamaño de la fuente */
+    transition: border-color 0.3s ease !important; /* Transición suave */
+}
+
+/* Cambiar el color del borde al pasar el mouse */
+input[type="text"]:focus {
+    border-color: #007bff !important; /* Borde azul claro */
+    outline: none !important; /* Eliminar el contorno por defecto */
+}
+
+/* Estilo de los mensajes de error */
+.errorDatos {
+    color: red !important;
+    font-size: 12px !important;
+    display: block !important;
+    margin-top: 5px !important;
+}
+
+
+
+
+/* Diseño de botones (en este caso, el submit) */
+input[type="submit"] {
+    background-color: #007bff !important; /* Color de fondo azul */
+    color: white !important; /* Texto blanco */
+    border: none !important; /* Eliminar borde */
+    padding: 10px 20px !important; /* Espaciado */
+    border-radius: 5px !important; /* Bordes redondeados */
+    font-size: 16px !important; /* Tamaño de fuente */
+    cursor: pointer !important; /* Cambiar el cursor a mano */
+    width: 100% !important; /* Asegurarse de que ocupe todo el ancho disponible */
+}
+
+/* Efecto de hover para el botón */
+input[type="submit"]:hover {
+    background-color: #0056b3 !important; /* Cambiar color al pasar el mouse */
+}
+
+table {
+    width: 100% !important; /* Asegurarse de que la tabla ocupe el ancho completo */
+    border-collapse: collapse !important; /* Eliminar espacios entre celdas */
+    margin-top: 20px !important; /* Separar de otros elementos */
+}
+
+/* Evitar márgenes y paddings innecesarios en las celdas de la tabla */
+td {
+    padding: 10px !important;
+    text-align: left !important;
+}
+
+/* Contenedor de las cards */
+#product-container {
+    margin-bottom: 50px !important; /* Espacio adicional para evitar que el footer se superponga */
+  }
+
+  
+  
+  /* Footer */
+  .footer {
+    background-color: #343a40 !important; /* Fondo oscuro */
+    color: #ffffff !important; /* Texto blanco */
+    text-align: center !important; /* Centrar el texto */
+    position: relative !important; /* Mantiene al footer en la parte final */
+    width: 100% !important;
+    text-align: center !important;
+    padding: 15px 0 !important;
+  }
+
+
+  body {
+    padding-bottom: 60px !important; /* Espacio extra para que el footer nunca solape */
+  }
+  
+  /* Garantiza filas de tres cards */
+  .col-12.col-sm-6.col-md-4 {
+    flex: 0 0 33.333% !important;
+    max-width: 33.333% !important;
+  }
+
+  /* Diseño general */
+html, body {
+  height: 100%; /* Necesario para que Flexbox funcione */
+  margin: 0; /* Elimina márgenes predeterminados */
+}
+
+.d-flex {
+  display: flex !important;
+}
+
+.flex-column {
+  flex-direction: column !important;
+}
+
+.min-vh-100 {
+  min-height: 100vh !important; /* Asegura que el contenedor ocupe al menos toda la altura de la ventana */
+}
+
+.flex-grow-1 {
+  flex: 1 !important; /* El contenido principal ocupa el espacio disponible */
+}
+
+/* Footer */
+footer {
+  background-color: #343a40 !important; /* Color oscuro como la navbar */
+  color: white !important;
+  text-align: center !important;
+  padding: 1rem 0 !important;
+}
+
+  h1 {
+    font-family: 'Arial', sans-serif; 
+    font-weight: 300; 
+    font-size: 2.5rem; /* Tamaño adecuado para un título principal */
+    color: #333; 
+    text-align: center; /* Centra el texto */
+    margin: 20px 0; /* Espaciado superior e inferior */
+    letter-spacing: 1px; /* Espaciado entre letras */
+    border-bottom: 2px solid #ddd; /* Línea debajo para destacar */
+    padding-bottom: 10px; 
+    max-width: 80%; 
+    margin-left: auto;
+    margin-right: auto; /* Centra el texto y la línea en el contenedor */
+}
+
+
+
+  
+/* Tarjetas del producto */
+.card {
+    transform: scale(1) !important; /* Aumenta el tamaño al 150% */
+    transition: transform 0.3s ease !important; /* Animación suave */
+    background-color: #1e1e1e !important; /* Gris oscuro */
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4) !important; /* Sombra elegante */
+    overflow: hidden !important;
+}
+
+.card:hover {
+    transform: scale(1.03) !important; /* Efecto de agrandamiento */
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.6) !important; /* Sombra más pronunciada */
+}
+
+/* Estilo del contenido de la tarjeta */
+.card-body {
+    text-align: center !important;
+}
+
+.card-title {
+    font-size: 1.2rem !important;
+    font-weight: bold !important;
+    color: #ffffff !important;
+    margin-bottom: 0.5rem !important;
+}
+
+.card-text {
+    font-size: 0.9rem !important;
+    color: #b0b0b0 !important; /* Texto con tono gris claro */
+    line-height: 1.5 !important;
+}
+
+/* Estilo de la imagen */
+.card img {
+    max-height: 400px !important;
+    object-fit: contain !important; /* Ajusta la imagen dentro del contenedor */
+    margin-bottom: 1rem !important;
+    border-bottom: 2px solid #444444 !important; /* Línea separadora */
+}
+
+
+
+/* Ajustes responsivos */
+@media (max-width: 576px) {
+    h1 {
+        font-size: 2rem !important;
+    }
+    .card img {
+        max-height: 150px !important;
+    }
+}

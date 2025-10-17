@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html ng-app="producto">
+<head>
+    <meta charset="utf-8">
+    <title>Administración de Usuarios - Crazy Shoes</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="vendor/bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" type="text/css" href="css/custom-styles.css">
+    
+    <script src="vendor/angular/angular.js"></script>
+    <script src="vendor/angular/angular-route.js"></script>
+    <script src="agregarProducto.js"></script>
+    <script src="usuarios.js"></script>
+
+    <!-- Importante: usar solo bootstrap.bundle.min.js de Bootstrap 5, sin jQuery ni bootstrap.js de otra versión -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="d-flex flex-column min-vh-100" ng-controller="ControladorUsuarios as vm">
+    <div id="contenedor" class="flex-grow-1">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="catalogo.html">Crazy Shoes</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" 
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="catalogo.html">Catálogo</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="agregarProducto.html">Editar Productos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="usuarios.html">Usuarios</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container mt-5">
+            <h2>Administración de Usuarios</h2>
+            <button class="btn btn-success mb-3" ng-click="vm.showCreateUserForm = !vm.showCreateUserForm">
+                {{ vm.showCreateUserForm ? 'Cancelar' : 'Crear Nuevo Usuario' }}
+            </button>
+
+            <!-- Formulario para crear usuario -->
+            <div ng-show="vm.showCreateUserForm" class="mb-4">
+                <form name="createUserForm" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label">Nombre:</label>
+                        <input type="text" class="form-control" ng-model="vm.newUsuarioNombre" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Correo Electrónico:</label>
+                        <input type="email" class="form-control" ng-model="vm.newUsuarioCorreo" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Teléfono:</label>
+                        <input type="text" class="form-control" ng-model="vm.newUsuarioTelefono">
+                    </div>
+                    <button type="button" class="btn btn-primary" ng-click="vm.addUsuario()" ng-disabled="createUserForm.$invalid">Crear Usuario</button>
+                </form>
+                <hr>
+            </div>
+
+            <!-- Tabla de usuarios con collapse -->
+            <table class="table table-bordered table-striped">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Teléfono</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Primera fila del usuario -->
+                    <tr ng-repeat-start="usuario in vm.list track by usuario._id">
+                        <td>{{ usuario._id }}</td>
+                        <td>
+                            <span ng-hide="usuario.editing">{{ usuario.nombre }}</span>
+                            <input type="text" ng-show="usuario.editing" ng-model="usuario.editNombre" class="form-control">
+                        </td>
+                        <td>
+                            <span ng-hide="usuario.editing">{{ usuario.correo }}</span>
+                            <input type="email" ng-show="usuario.editing" ng-model="usuario.editCorreo" class="form-control">
+                        </td>
+                        <td>
+                            <span ng-hide="usuario.editing">{{ usuario.telefono }}</span>
+                            <input type="text" ng-show="usuario.editing" ng-model="usuario.editTelefono" class="form-control">
+                        </td>
+                        <td>
+                            <button class="btn btn-warning btn-sm" ng-click="vm.editarUsuario(usuario)" ng-hide="usuario.editing">Editar</button>
+                            <button class="btn btn-success btn-sm" ng-click="vm.updateUsuario(usuario)" ng-show="usuario.editing">Guardar</button>
+                            <button class="btn btn-secondary btn-sm" ng-click="vm.cancelEdit(usuario)" ng-show="usuario.editing">Cancelar</button>
+                            <button class="btn btn-danger btn-sm" ng-click="vm.removeUsuario(usuario)">Eliminar</button>
+                            <button class="btn btn-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#collapseUsuario{{usuario._id}}" aria-expanded="false" aria-controls="collapseUsuario{{usuario._id}}">
+                                Foto
+                            </button>
+                        </td>
+                    </tr>
+                    <!-- Segunda fila del usuario con el collapse -->
+                    <tr ng-repeat-end>
+                        <td colspan="5">
+                            <div class="collapse" id="collapseUsuario{{usuario._id}}">
+                                <div class="card card-body">
+                                    <div ng-if="usuario.imagen">
+                                        <img ng-src="images/{{usuario.imagen}}" class="img-fluid mb-2" alt="Imagen del Usuario">
+                                    </div>
+                                    <form id="formUsuario" enctype="multipart/form-data" onsubmit="subirFotoUsuario(this)">
+                                        <input id="_id" type="hidden" value="{{usuario._id}}" name="_id"/>
+                                        <div class="input-group mb-3">
+                                            <label class="input-group-text" for="fileUsuario{{usuario._id}}">Selecciona una imagen</label>
+                                            <input id="fileUsuario{{usuario._id}}" type="file" name="file" class="form-control" required />
+                                        </div>
+                                        <button class="btn btn-success" type="submit">Subir</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class="footer bg-primary text-white mt-auto py-3">
+        <div class="container text-center">
+            © 2024 Crazy Shoes Store. Todos los derechos reservados.
+        </div>
+    </footer>
+</body>
+</html>
